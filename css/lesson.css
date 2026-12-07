@@ -1,0 +1,149 @@
+/* Lesson page: prose, rustc-style callouts, checklist, quiz, exercise. */
+
+.lesson {
+  display: grid;
+  grid-template-columns: minmax(0, 46rem) 15rem;
+  gap: var(--space-7);
+  padding: var(--space-6) var(--space-6) var(--space-7);
+  max-width: 72rem;
+}
+.lesson-body { min-width: 0; }
+
+/* The breadcrumb is the item path, written the way Rust writes paths. */
+.path { font-family: var(--font-mono); font-size: var(--fs-1); color: var(--ink-3); margin-bottom: var(--space-3); }
+.path a { color: var(--ink-2); text-decoration: none; }
+.path a:hover { color: var(--oxide); }
+
+.lesson-title { font-size: var(--fs-5); margin-bottom: var(--space-3); }
+.lesson-summary { font-size: var(--fs-3); color: var(--ink-2); line-height: 1.45; margin-bottom: var(--space-4); max-width: 40rem; }
+.covers { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--space-6); font-size: var(--fs-0); color: var(--ink-3); align-items: center; }
+.covers span.node { border: 1px solid var(--line); border-radius: 999px; padding: 1px 9px; color: var(--ink-2); }
+
+.prose > * + * { margin-top: var(--space-4); }
+.prose h2 { font-size: var(--fs-4); margin-top: var(--space-7); padding-top: var(--space-2); }
+.prose h3 { font-size: var(--fs-3); margin-top: var(--space-6); }
+.prose h2 + *, .prose h3 + * { margin-top: var(--space-3); }
+.prose p, .prose li { max-width: 68ch; }
+.prose ul, .prose ol { padding-left: 1.4em; }
+.prose li + li { margin-top: 4px; }
+.prose li::marker { color: var(--ink-3); }
+.prose :not(pre) > code {
+  background: var(--surface-2); padding: 1px 5px; border-radius: 3px;
+  font-size: 0.86em; color: var(--ink); white-space: nowrap;
+}
+.prose strong { font-weight: 700; color: var(--ink); }
+.prose hr { border: 0; border-top: 1px solid var(--line); margin: var(--space-6) 0; }
+
+.table-wrap { overflow-x: auto; }
+.prose table { border-collapse: collapse; font-size: var(--fs-1); width: 100%; }
+.prose th, .prose td { text-align: left; padding: 7px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.prose th { color: var(--ink-2); font-weight: 600; border-bottom-width: 2px; }
+.prose td code { white-space: normal; }
+
+/* Callouts follow rustc's own label set: note, help, warning, error. */
+.callout {
+  font-size: var(--fs-1);
+  border-left: 2px solid var(--info);
+  padding: 2px 0 2px 16px;
+}
+.callout .label { font-family: var(--font-mono); font-weight: 700; margin-right: 6px; }
+.callout > p:first-child { display: inline; }
+.callout > * + * { margin-top: var(--space-2); }
+.callout.note { border-color: var(--info); } .callout.note .label { color: var(--info); }
+.callout.help { border-color: var(--ok); } .callout.help .label { color: var(--ok); }
+.callout.warning { border-color: var(--warn); } .callout.warning .label { color: var(--warn); }
+.callout.error { border-color: var(--err); } .callout.error .label { color: var(--err); }
+
+/* Practice blocks share one frame. */
+.practice { margin-top: var(--space-7); }
+.practice > h2 { font-size: var(--fs-4); margin-bottom: var(--space-2); }
+.practice > p.muted { margin-bottom: var(--space-4); font-size: var(--fs-1); }
+
+.checklist { list-style: none; padding: 0; margin: 0; border-top: 1px solid var(--line); }
+.checklist li { border-bottom: 1px solid var(--line); }
+.checklist label {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 11px 4px; cursor: pointer; line-height: 1.45;
+}
+.checklist input {
+  appearance: none; flex: none; margin: 2px 0 0;
+  width: 20px; height: 20px; border: 2px solid var(--ink-3); border-radius: 4px;
+  display: grid; place-items: center; cursor: pointer; background: var(--surface);
+}
+.checklist input::after {
+  content: ""; width: 10px; height: 5px; border: solid var(--bg); border-width: 0 0 2.5px 2.5px;
+  transform: rotate(-45deg) translate(1px, -1px); opacity: 0;
+}
+.checklist input:checked { background: var(--ok); border-color: var(--ok); }
+.checklist input:checked::after { opacity: 1; }
+.checklist input:checked + span { color: var(--ink-2); }
+.checklist .tally { font-family: var(--font-mono); font-size: var(--fs-0); color: var(--ink-3); }
+
+.lesson-done {
+  margin-top: var(--space-4); font-family: var(--font-mono); font-size: var(--fs-1);
+  color: var(--ok);
+}
+.lesson-done b { font-weight: 700; }
+
+/* Quiz */
+.quiz-q { padding: var(--space-4) 0; border-top: 1px solid var(--line); }
+.quiz-q:last-child { border-bottom: 1px solid var(--line); }
+.quiz-q .q { font-weight: 600; margin-bottom: var(--space-3); }
+.quiz-q .q code { font-weight: 400; }
+.quiz-opts { display: grid; gap: 6px; }
+.quiz-opts button {
+  text-align: left; background: var(--surface); border: 1px solid var(--line);
+  border-radius: var(--radius-s); padding: 8px 12px; font-size: var(--fs-1); line-height: 1.4;
+  display: flex; gap: 10px;
+}
+.quiz-opts button .k { font-family: var(--font-mono); color: var(--ink-3); flex: none; }
+.quiz-opts button:hover:not(:disabled) { border-color: var(--ink-3); }
+.quiz-opts button:disabled { cursor: default; }
+.quiz-opts button.right { border-color: var(--ok); background: var(--ok-soft); }
+.quiz-opts button.wrong { border-color: var(--err); background: var(--err-soft); }
+.quiz-why { margin-top: var(--space-3); font-size: var(--fs-1); }
+.quiz-why .verdict { font-family: var(--font-mono); font-weight: 700; }
+.quiz-why.is-right .verdict { color: var(--ok); }
+.quiz-why.is-wrong .verdict { color: var(--err); }
+.quiz-retry { margin-top: var(--space-2); }
+
+/* Exercise */
+.exercise { border: 1px solid var(--line); border-radius: var(--radius-m); padding: var(--space-5); background: var(--surface); }
+.exercise h3 { font-size: var(--fs-3); margin-bottom: var(--space-3); }
+.exercise .prose { margin-bottom: var(--space-4); }
+.solution-toggle { margin-top: var(--space-3); }
+.solution { margin-top: var(--space-3); }
+
+/* Prev / next */
+.pager { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-4); margin-top: var(--space-7); }
+.pager a {
+  display: block; padding: var(--space-4); border: 1px solid var(--line); border-radius: var(--radius-m);
+  text-decoration: none; color: var(--ink);
+}
+.pager a:hover { border-color: var(--oxide); }
+.pager a small { display: block; color: var(--ink-3); font-size: var(--fs-0); font-family: var(--font-mono); }
+.pager a.next { text-align: right; grid-column: 2; }
+
+/* Right rail */
+.rail { position: sticky; top: calc(var(--topbar-h) + 24px); align-self: start; font-size: var(--fs-0); }
+.rail h4 { font-size: var(--fs-0); color: var(--ink-3); font-weight: 600; margin-bottom: var(--space-2); }
+.rail ol { list-style: none; padding: 0; margin: 0 0 var(--space-5); border-left: 1px solid var(--line); }
+.rail ol a { display: block; padding: 3px 0 3px 12px; color: var(--ink-2); text-decoration: none; margin-left: -1px; border-left: 2px solid transparent; }
+.rail ol a:hover { color: var(--ink); }
+.rail ol a.active { color: var(--ink); border-left-color: var(--oxide); }
+.rail ol a.sub { padding-left: 24px; }
+.rail-progress { font-family: var(--font-mono); color: var(--ink-2); }
+.meter { height: 6px; background: var(--surface-2); border-radius: 3px; overflow: hidden; margin: 6px 0 4px; }
+.meter > i { display: block; height: 100%; background: var(--ok); transition: width 0.3s; }
+
+@media (max-width: 1180px) {
+  .lesson { grid-template-columns: minmax(0, 46rem); }
+  .rail { display: none; }
+}
+@media (max-width: 600px) {
+  .lesson { padding: var(--space-5) var(--space-4) var(--space-7); }
+  .lesson-title { font-size: var(--fs-4); }
+  .lesson-summary { font-size: var(--fs-2); }
+  .pager { grid-template-columns: 1fr; }
+  .pager a.next { grid-column: 1; }
+}

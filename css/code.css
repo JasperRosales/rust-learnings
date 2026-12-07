@@ -1,0 +1,104 @@
+/* Code blocks: highlighted, editable, runnable on the Rust Playground. */
+
+.code {
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--code-bg);
+  overflow: hidden;
+}
+.code-head {
+  display: flex; align-items: center; gap: 6px;
+  padding: 5px 6px 5px 14px;
+  border-bottom: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: var(--fs-0); color: var(--ink-3);
+  background: color-mix(in srgb, var(--code-bg) 70%, var(--surface));
+}
+.code-head .file { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.code-head .file .tag { margin-left: 8px; padding: 0 6px; border-radius: 3px; }
+.code-head .tag.fails { color: var(--err); background: var(--err-soft); }
+.code-head .tag.edited { color: var(--warn); background: var(--warn-soft); }
+.code-head .tag.crates { color: var(--info); background: var(--info-soft); }
+.code-head button, .code-head a {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: none; border: 1px solid transparent; border-radius: var(--radius-s);
+  color: var(--ink-2); font-family: var(--font-body); font-size: var(--fs-0); font-weight: 600;
+  padding: 3px 8px; text-decoration: none;
+}
+.code-head button:hover, .code-head a:hover { color: var(--ink); background: var(--surface-2); }
+.code-head .run { color: var(--ok); border-color: color-mix(in srgb, var(--ok) 45%, transparent); }
+.code-head .run:hover { color: var(--ok); background: var(--ok-soft); }
+.code-head svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.code-head .run svg { fill: currentColor; stroke: none; }
+
+/* Editor: a transparent textarea laid over the highlighted <pre>. */
+.editor { position: relative; font-family: var(--font-mono); font-size: 0.84rem; line-height: 1.6; }
+.editor pre, .editor textarea {
+  margin: 0; padding: 14px 16px 14px 56px;
+  font: inherit; line-height: inherit; tab-size: 4;
+  white-space: pre; overflow-wrap: normal; word-break: normal;
+  border: 0;
+}
+.editor pre { color: var(--code-ink); overflow: hidden; pointer-events: none; min-height: 100%; }
+.editor textarea {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  resize: none; background: transparent; color: transparent;
+  caret-color: var(--oxide); outline: none; overflow: auto;
+}
+.editor textarea::selection { background: rgba(116, 174, 242, 0.3); color: transparent; }
+.editor .gutter {
+  position: absolute; left: 0; top: 0; padding: 14px 0; width: 42px;
+  text-align: right; color: color-mix(in srgb, var(--ink-3) 65%, var(--code-bg)); user-select: none; pointer-events: none;
+  white-space: pre; background: var(--code-bg); height: 100%; z-index: 1;
+}
+.editor textarea { z-index: 2; }
+.editor.readonly pre { overflow-x: auto; pointer-events: auto; }
+.code.focus { border-color: color-mix(in srgb, var(--oxide) 60%, var(--line)); }
+
+/* Plain (non-Rust) blocks */
+.code.plain .editor pre { padding-left: 16px; }
+
+.t-kw { color: var(--tk-kw); }
+.t-type { color: var(--tk-type); }
+.t-str { color: var(--tk-str); }
+.t-num { color: var(--tk-num); }
+.t-com { color: var(--tk-com); font-style: italic; }
+.t-mac { color: var(--tk-mac); }
+.t-fn { color: var(--tk-fn); }
+.t-life { color: var(--tk-life); }
+.t-attr { color: var(--tk-attr); }
+.t-self { color: var(--tk-kw); font-style: italic; }
+
+/* Output terminal */
+.output {
+  border-top: 1px solid var(--line);
+  font-family: var(--font-mono); font-size: 0.8rem; line-height: 1.55;
+  max-height: 340px; overflow: auto;
+  background: color-mix(in srgb, var(--code-bg) 85%, #000);
+}
+:root[data-theme="light"] .output { background: #eef1f4; }
+.output-head {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 6px 14px; color: var(--ink-3); font-size: var(--fs-0);
+  position: sticky; top: 0; background: inherit;
+}
+.output-head button { background: none; border: 0; color: var(--ink-3); font-size: var(--fs-0); }
+.output-head button:hover { color: var(--ink); }
+.output pre { margin: 0; padding: 0 14px 12px; white-space: pre-wrap; word-break: break-word; }
+.output .o-cargo { color: var(--ok); font-weight: 700; }
+.output .o-err { color: var(--err); font-weight: 700; }
+.output .o-warn { color: var(--warn); font-weight: 700; }
+.output .o-note { color: var(--info); font-weight: 700; }
+.output .o-dim { color: var(--ink-3); }
+.output .o-stdout { color: var(--code-ink); }
+.output .o-exit-bad { color: var(--err); }
+.output .spinner { display: inline-block; width: 10px; height: 10px; border: 2px solid var(--ink-3); border-top-color: var(--oxide); border-radius: 50%; animation: spin 0.7s linear infinite; vertical-align: -1px; margin-right: 6px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.code-caption { font-size: var(--fs-0); color: var(--ink-3); margin-top: 6px; }
+
+@media (max-width: 600px) {
+  .editor { font-size: 0.78rem; }
+  .editor pre, .editor textarea { padding-left: 40px; }
+  .editor .gutter { width: 30px; }
+  .code-head .label-text { display: none; }
+}
