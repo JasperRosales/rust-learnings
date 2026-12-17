@@ -39,6 +39,9 @@
   border: 0;
 }
 .editor pre { color: var(--code-ink); overflow: hidden; pointer-events: none; min-height: 100%; }
+/* base.css shrinks bare `code` to 0.9em; here it must match the transparent
+   textarea exactly, or the caret lands beside the character you clicked. */
+.editor pre code { font: inherit; }
 .editor textarea {
   position: absolute; inset: 0; width: 100%; height: 100%;
   resize: none; background: transparent; color: transparent;
@@ -54,7 +57,8 @@
 .editor.readonly pre { overflow-x: auto; pointer-events: auto; }
 .code.focus { border-color: color-mix(in srgb, var(--oxide) 60%, var(--line)); }
 
-/* Plain (non-Rust) blocks */
+/* Plain (non-Rust) blocks: no gutter, or it paints over the line starts. */
+.code.plain .gutter { display: none; }
 .code.plain .editor pre { padding-left: 16px; }
 
 .t-kw { color: var(--tk-kw); }
