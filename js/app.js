@@ -13,10 +13,10 @@ import { renderProgress } from './views/progress.js';
 const main = document.getElementById('main');
 
 async function loadCourse() {
-  const ids = sections.flatMap((s) => s.lessons);
+  const files = sections.flatMap((s) => s.lessons.map((id) => `${s.id}/${id}`));
   const texts = await Promise.all(
-    ids.map((id) =>
-      fetch(`content/lessons/${sec.id}/${id}.md`)
+    files.map((file) =>
+      fetch(`content/lessons/${file}.md`)
         .then((r) => (r.ok ? r.text() : null))
         .catch(() => null),
     ),
