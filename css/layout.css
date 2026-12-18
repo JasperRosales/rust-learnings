@@ -93,6 +93,7 @@
 
 main, main:focus, main:focus-visible { min-width: 0; outline: none; }
 .boot { padding: var(--space-7); color: var(--ink-3); font-family: var(--font-mono); }
+.boot p { margin: 0 0 var(--space-4); max-width: 70ch; }
 
 /* Search dialog */
 .search {

@@ -93,6 +93,18 @@ function initTheme() {
   });
 }
 
+// Refetch the page and every script and stylesheet it loaded, skipping the
+// browser cache, then reload: recovers from a stale file after a deploy.
+async function freshReload(e) {
+  e.currentTarget.disabled = true;
+  const urls = performance.getEntriesByType('resource')
+    .map((r) => r.name)
+    .filter((u) => /\.(js|css)(\?|$)/.test(u));
+  urls.push(location.href.split('#')[0]);
+  await Promise.allSettled(urls.map((u) => fetch(u, { cache: 'reload' })));
+  location.reload();
+}
+
 async function boot() {
   initTheme();
   initMobileMenu();
@@ -100,7 +112,10 @@ async function boot() {
   try {
     course = await loadCourse();
   } catch (e) {
-    main.innerHTML = `<div class="boot">Could not load the lessons: ${esc(e.message)}. If you opened index.html straight from disk, serve the folder instead, e.g. <code>python3 -m http.server</code>.</div>`;
+    main.innerHTML = `<div class="boot"><p>Could not load the lessons: ${esc(e.message)}.</p>`
+      + `<p>Your browser may be holding an older copy of the site. <button type="button" class="btn btn-primary" id="fresh-reload">Reload with fresh files</button></p>`
+      + `<p>If you opened index.html straight from disk, serve the folder instead, e.g. <code>python3 -m http.server</code>.</p></div>`;
+    document.getElementById('fresh-reload').addEventListener('click', freshReload);
     return;
   }
   renderSidebar(document.getElementById('sidebar'), course);
