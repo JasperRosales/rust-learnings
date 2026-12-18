@@ -31,7 +31,7 @@ export function renderLesson(main, lesson, course) {
   body.append(prose);
 
   if (lesson.missing) {
-    body.append(h('div.callout.error', h('span.label', 'error:'), h('p', `content/lessons/${lesson.id}.md is missing.`)));
+    body.append(h('div.callout.error', h('span.label', 'error:'), h('p', `content/lessons/${lesson.section.id}/${lesson.id}.md is missing.`)));
   }
 
   const practice = [];

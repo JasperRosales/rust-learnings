@@ -6,8 +6,12 @@ An interactive course for learning Rust, following the [roadmap.sh Rust roadmap]
 
 ## What is inside
 
-- **68 lessons in 15 sections**, from "What is Rust?" to lifetimes, macros and the crate ecosystem, in roadmap order.
+- **80 lessons in 18 sections**, from "What is Rust?" to lifetimes, macros, the crate ecosystem and deep dives into the most-used crates, in roadmap order.
 - **Networking and sockets track (11 lessons):** IP addresses and ports, TCP with `std::net`, framing and byte order, multi-client servers, UDP, non-blocking I/O with `mio`, async networking with Tokio, an HTTP server written from raw TCP, protocol design with codecs and request multiplexing, production concerns (timeouts, backpressure, rate limiting, TLS, graceful shutdown), and a capstone multi-room chat server.
+- **Crate deep-dive series (12 lessons in 3 sections):**
+  - *Backend and web* — Tokio in depth, Axum web servers, the Reqwest HTTP client, SQLx async SQL, and structured logging with tracing.
+  - *Everyday workhorses* — clap argument parsing, regex pattern matching, chrono dates and times, and ids and encodings (uuid, base64, percent-encoding, bytes).
+  - *Mobile, desktop, games* — Rust on mobile with UniFFI, Tauri desktop apps, and the Bevy game engine.
 - **More than 400 Rust examples, most of them editable and runnable.** Run (or Ctrl+Enter) sends the code to the official [Rust Playground](https://play.rust-lang.org) and shows the compiler output in the page. Examples marked "does not compile" show real borrow-checker and type errors. Popular crates (tokio, serde, rand, clap, regex, rusqlite, ...) work too.
 - **22 interactive visualizations** you can step through or play with: ownership moves, stack and heap, borrow timelines, memory layout, integer bits, UTF-8, `Vec` growth, `Rc` counts, locks, channels, the `?` operator, an async executor, static and dynamic dispatch, a thread race, network layers, the TCP handshake, TCP versus UDP on a lossy link, byte order, message framing, HTTP anatomy and module privacy.
 - **Practice in every lesson:** an exercise with a hidden solution, a short quiz that explains each answer, and a checklist of what you should now be able to do.
@@ -66,7 +70,7 @@ js/store.js              progress in localStorage
 js/views/                home (roadmap), lesson, practice widgets, progress page
 js/viz/                  one module per visualization, plus a small SVG kit
 content/course.js        sections and lesson order
-content/lessons/*.md     the lessons
+content/lessons/<section>/*.md   the lessons, one folder per section
 tools/                   example checkers
 ```
 

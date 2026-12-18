@@ -20,14 +20,23 @@ const args = process.argv.slice(2);
 const all = args.includes('--all');
 const filter = args.find((a) => !a.startsWith('--')) || '';
 
-const CRATES = /\b(tokio|tokio_util|tokio_stream|serde|serde_json|anyhow|thiserror|rand|regex|clap|futures|bytes|chrono|itertools|rayon|sha2|hmac|base64|uuid|rusqlite|tracing|tracing_subscriber|toml|socket2|url|mio)::/;
+const CRATES = /\b(tokio|tokio_util|tokio_stream|serde|serde_json|anyhow|thiserror|rand|regex|clap|futures|bytes|chrono|itertools|rayon|sha2|hmac|base64|uuid|rusqlite|tracing|tracing_subscriber|toml|socket2|url|mio|reqwest)::/;
 const NET = /std::net|tokio::net/;
 
 const jobs = [];
-for (const file of readdirSync(lessonsDir).filter((f) => f.endsWith('.md')).sort()) {
-  const id = file.replace(/\.md$/, '');
+const lessonFiles = [];
+const walk = (dir) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) walk(p);
+    else if (entry.name.endsWith('.md')) lessonFiles.push(p);
+  }
+};
+walk(lessonsDir);
+for (const file of lessonFiles) {
+  const id = file.replace(/\.md$/, '').split(/[\\/]/).pop();
   if (filter && !id.includes(filter)) continue;
-  parseLesson(readFileSync(join(lessonsDir, file), 'utf8')).codes.forEach((c, i) => {
+  parseLesson(readFileSync(file, 'utf8')).codes.forEach((c, i) => {
     if (c.lang !== 'rust' || c.flags.has('norun') || c.flags.has('nocheck')) return;
     const hasMain = /\bfn\s+main\s*\(/.test(c.code);
     const tests = !hasMain && /#\[(tokio::)?test\]/.test(c.code);

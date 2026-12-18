@@ -75,6 +75,21 @@ export const sections = [
       'eco-games-gui', 'eco-embedded', 'eco-wasm', 'debugging', 'rustdoc', 'performance'],
   },
   {
+    id: 'crates-backend', title: 'Crates: backend and web', path: 'crates-backend',
+    blurb: 'Deep dives into the crates behind most Rust services: Tokio, Axum, Reqwest, SQLx and tracing.',
+    lessons: ['lib-tokio', 'lib-axum', 'lib-reqwest', 'lib-sqlx', 'lib-tracing'],
+  },
+  {
+    id: 'crates-everyday', title: 'Crates: everyday workhorses', path: 'crates-everyday',
+    blurb: 'The crates nearly every Rust program touches: clap, regex, chrono, and ids and encodings.',
+    lessons: ['lib-clap', 'lib-regex', 'lib-chrono', 'lib-ids-bytes'],
+  },
+  {
+    id: 'crates-platforms', title: 'Crates: mobile, desktop, games', path: 'crates-platforms',
+    blurb: 'Take Rust to other platforms: UniFFI for Android and iOS, Tauri for desktop apps, Bevy for games.',
+    lessons: ['lib-mobile-ffi', 'lib-tauri', 'lib-bevy'],
+  },
+  {
     id: 'networking', title: 'Networking and sockets', path: 'net', track: 'net',
     blurb: 'From IP and ports to TCP and UDP sockets, async servers, HTTP by hand and a chat server.',
     lessons: ['net-fundamentals', 'tcp-basics', 'tcp-io', 'multi-client', 'udp', 'nonblocking',

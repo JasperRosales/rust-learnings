@@ -11,9 +11,9 @@
 //   nocheck  skipped entirely (fragments, crates this checker does not install)
 // Needs: rustc + cargo on PATH. Uses ./.check as a scratch Cargo project.
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, existsSync } from 'node:fs';
+import { readdirSync, readFileSync, mkdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { join, dirname } from 'node:path';
+import { join, dirname, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { parseLesson } from '../js/md.js';
 
@@ -21,6 +21,17 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const lessonsDir = join(root, 'content', 'lessons');
 const work = join(root, '.check');
 const filter = process.argv[2] || '';
+
+// Recursively collect lesson files: content/lessons/<section>/<lesson>.md.
+const lessonFiles = [];
+const walk = (dir) => {
+  for (const entry of readdirSync(dir, { withFileTypes: true }).sort((a, b) => a.name.localeCompare(b.name))) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) walk(p);
+    else if (entry.name.endsWith('.md')) lessonFiles.push(p);
+  }
+};
+walk(lessonsDir);
 
 const CARGO_TOML = `[package]
 name = "examples"
@@ -36,7 +47,7 @@ thiserror = "2"
 anyhow = "1"
 rand = "0.10"
 regex = "1"
-chrono = "0.4"
+chrono = { version = "0.4", features = ["serde"] }
 rayon = "1"
 itertools = "0.15"
 sha2 = "0.11"
@@ -55,16 +66,21 @@ url = "2"
 tokio-util = { version = "0.7", features = ["codec"] }
 tokio-stream = "0.1"
 mio = { version = "1", features = ["os-poll", "net"] }
+axum = "0.8"
+tower = { version = "0.5", features = ["util"] }
+tower-http = { version = "0.6", features = ["trace", "cors"] }
+reqwest = { version = "0.12", default-features = false, features = ["json", "rustls-tls"] }
+http-body-util = "0.1"
 
 [profile.dev]
 debug = false
 `;
 
 const blocks = [];
-for (const file of readdirSync(lessonsDir).filter((f) => f.endsWith('.md')).sort()) {
-  const id = file.replace(/\.md$/, '');
+for (const file of lessonFiles) {
+  const id = file.replace(/\.md$/, '').split(/[\\/]/).pop();
   if (filter && !id.includes(filter)) continue;
-  const lesson = parseLesson(readFileSync(join(lessonsDir, file), 'utf8'));
+  const lesson = parseLesson(readFileSync(file, 'utf8'));
   lesson.codes.forEach((c, i) => {
     if (c.lang !== 'rust' || c.flags.has('nocheck')) return;
     blocks.push({ id, i, ...c, name: `${id.replace(/-/g, '_')}__${i}` });

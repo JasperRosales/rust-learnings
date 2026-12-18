@@ -16,7 +16,7 @@ async function loadCourse() {
   const ids = sections.flatMap((s) => s.lessons);
   const texts = await Promise.all(
     ids.map((id) =>
-      fetch(`content/lessons/${id}.md`)
+      fetch(`content/lessons/${sec.id}/${id}.md`)
         .then((r) => (r.ok ? r.text() : null))
         .catch(() => null),
     ),
